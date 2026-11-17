@@ -28,7 +28,7 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
             actor.system.attributes[actionId]?.use({ event });
             break;
           case "affinity":
-            actor.system.rollAffinity(actionId, { event });
+            actor.run("resist", { event, type: actionId });
             break;
           case "command": {
             const ActivationCls = teriock.data.pseudoDocuments.activations.commands[actionId];
@@ -36,20 +36,10 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
             activation.primaryAction();
             break;
           }
-          case "takeHack": {
-            if (event.type === "auxclick") {
-              actor.system.takeUnhack(actionId);
-            } else {
-              actor.system.takeHack(actionId);
-            }
-            break;
-          }
+          case "takeHack":
           case "takeUnhack": {
-            if (event.type === "auxclick") {
-              actor.system.takeHack(actionId.replace("hack-", ""));
-            } else {
-              actor.system.takeUnhack(actionId.replace("unhack-", ""));
-            }
+            const forward = (actionType === "takeHack") !== (event.type === "auxclick");
+            actor.run(forward ? "hack" : "unhack", { part: actionId });
             break;
           }
           case "toggleCondition": {
