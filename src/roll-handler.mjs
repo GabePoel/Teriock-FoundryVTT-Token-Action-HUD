@@ -22,10 +22,10 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
             break;
           }
           case "tradecraft":
-            actor.system.tradecrafts[actionId]?.use({ event });
+            actor.system.tradecrafts[actionId]?.execute({ event });
             break;
           case "attribute":
-            actor.system.attributes[actionId]?.use({ event });
+            actor.system.attributes[actionId]?.execute({ event });
             break;
           case "affinity":
             actor.run("resist", { event, type: actionId });
